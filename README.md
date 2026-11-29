@@ -10,9 +10,21 @@ Replication code, analytical outputs, and computational reproducibility material
 
 **Corresponding author:** Irene Gianeselli — irene.gianeselli@unibz.it
 
+## Author contributions (CRediT)
+
+Irene Gianeselli: Conceptualization (lead), Methodology (lead), Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Writing – review & editing.
+Alessandro Oronzo Caffò: Methodology (supporting), Writing – review & editing.
+Andrea Bosco: Conceptualization (supporting), Methodology (supporting), Supervision, Writing – review & editing.
+
+Irene Gianeselli conceived and led the study, designed the methodological framework and simulation experiments, collected and curated the data, developed the analytical software, performed the statistical analyses, prepared the visualisations, and wrote and revised the manuscript. Alessandro Oronzo Caffò contributed to the methodological development and manuscript revision. Andrea Bosco contributed to the conceptual and methodological development, provided supervision, and participated in manuscript revision.
+
 ## Overview
 
-This study introduces a diagnostic framework for assessing the inferential adequacy of phase-, regime-, and trajectory-based interpretations of individual publication histories. The framework integrates lexical modelling, likelihood-ratio scoring informed by signal detection theory, percentile-based event definition, conditional Poisson intensity tests, Jensen–Shannon divergence, and latent-state Markov transition diagnostics. Sensitivity analyses and four simulation experiments under known data-generating mechanisms examine the operating characteristics of these procedures.
+This study introduces a diagnostic framework for assessing the inferential adequacy of phase-, regime-, and trajectory-based interpretations of individual publication histories. Its central premise is that analytical procedures can induce apparent regularities in publication histories, while genuine underlying structure may remain undetected.
+
+The framework integrates lexical modelling, likelihood-ratio scoring informed by signal detection theory (SDT), percentile-based event definition, conditional Poisson intensity tests, Jensen–Shannon divergence (JSD), and latent-state Markov transition diagnostics.
+
+Sensitivity analyses and four simulation experiments structured according to the ADEMP framework (Aims, Data-generating mechanisms, Estimands, Methods, and Performance measures) examine the operating characteristics of these procedures.
 
 Educational psychometrics serves as an empirical case study. The retrieved corpus comprises 7,131 publications, 22,322 nominal author identifiers, and 27,345 author–document links. The observed publication histories are restricted to records meeting the retrieval criteria and do not represent complete academic careers.
 
@@ -22,13 +34,23 @@ The framework distinguishes three sources of inferential uncertainty:
 - **Measurement-related constraints:** lexical representation, baseline specification, and event definition.
 - **Statistical constraints:** attainable inferential resolution, reference-model specification, and uncertainty in latent-state estimation.
 
+## Methodological contributions
+
+The study addresses five methodological issues through mathematical formalisation, empirical analysis, and simulation:
+
+- **Structural constraints on event definition:** mathematical derivation of the upper bound on event frequency under percentile-based selection.
+- **Sensitivity of thematic classification:** empirical assessment of event agreement across alternative lexical specifications, baseline definitions, and document-length adjustments.
+- **Limits of individual-level temporal inference:** combinatorial assessment of attainable statistical resolution under conditional randomisation.
+- **Reference-model dependence of thematic persistence:** evaluation of Markov transition statistics under alternative permutation conditions and transition-counting specifications.
+- **Propagation of latent-state uncertainty:** end-to-end simulations quantifying the loss of persistence detection capability associated with estimated thematic classifications.
+
 ## SPAMetrics R package
 
-A dedicated R package, **SPAMetrics (version 0.1.0)**, was developed to facilitate reproducibility and further applications of the proposed diagnostic framework. The package incorporates the statistical procedures and graphical diagnostics described in the manuscript.
+A dedicated R package, **SPAMetrics (version 0.1.0)**, was developed to facilitate reproducibility and further applications of the proposed diagnostic framework. The package implements the statistical procedures and graphical diagnostics described in the manuscript.
 
-The replication script provided in this repository does not require the installation of SPAMetrics. It implements the manuscript-specific empirical analyses, sensitivity analyses, simulation experiments, and numerical and graphical exports using the dependencies listed below.
+The replication script provided in this repository does not require SPAMetrics. It implements the manuscript-specific empirical analyses, sensitivity analyses, simulation experiments, and numerical and graphical exports using the dependencies listed below.
 
-Package access, installation instructions, and citation details will be provided once available.
+Package access, installation instructions, and citation details will be provided separately.
 
 ## Repository structure
 
@@ -36,29 +58,28 @@ Package access, installation instructions, and citation details will be provided
 .
 ├── README.md
 ├── code_scientometrics.R
-├── .outoput_scientometrics_checkpoints/
-│   ├── signature.rds
-│   ├── reproducibility.rds
-│   └── ...             # Computational checkpoints (RDS)
+├── outoput_scientometrics_checkpoints.zip
 └── outoput_scientometrics/
-    ├── tables/         # Tables 1–6 (XLSX)
-    ├── supplementary/  # Tables S1–S15 (XLSX)
-    └── figures/        # Figures 1–4 (PDF and PNG)
+    ├── tables/          # Tables 1–6 (XLSX)
+    ├── supplementary/   # Tables S1–S15 (XLSX)
+    └── figures/         # Figures 1–4 (PDF and PNG)
 ```
 
 The directory `outoput_scientometrics/` contains 29 analytical output files: six main tables, 15 supplementary tables, four PDF figures, and four PNG figures (600 dpi). File names follow the numbering of the manuscript. Tables with multiple panels are stored in separate worksheets within the corresponding workbook.
 
-The directory `.outoput_scientometrics_checkpoints/` contains the computational checkpoints and the reproducibility archive generated during the analytical workflow. These materials complement the numerical and graphical outputs by documenting intermediate computations, permutation reference distributions, and simulation results.
+The archive `outoput_scientometrics_checkpoints.zip` contains 1,667 RDS files documenting intermediate computations, permutation reference distributions, replication-level simulation results, and computational configuration.
+
+Thirteen additional checkpoints containing nominal author identifiers or Web of Science accession numbers are retained separately and excluded from public distribution.
 
 ## Data availability
 
 The data analysed in this study were obtained from the Web of Science Core Collection and are subject to licensing restrictions. The original dataset is not included in this repository.
 
-The replication script, derived analytical outputs, computational checkpoints, and reproducibility archive are included in the repository. The original dataset and any additional materials not distributed here are available from the corresponding author upon reasonable request, subject to applicable licensing restrictions.
+The replication script, derived analytical outputs, and shareable computational checkpoints are provided in the repository. The dataset, computational checkpoints excluded from public distribution, and additional reproducibility materials are available from the corresponding author upon reasonable request, subject to applicable licensing restrictions.
 
 The bibliographic search was conducted on 17 January 2026. The full retrieval query, eligibility criteria, and preprocessing procedures are reported in Section 2.1 of the manuscript.
 
-The replication script requires the original input workbook, `wos_merged_document_level.xlsx`, in the working directory. Required fields are `UT`, `AF`, `PY`, `AB_raw`, `TI_raw`, and `DE_raw`. The field `orcid.numbers`, when present, is used for the author-attribution audit and is required to reproduce the reported ORCID-based diagnostics.
+The replication script requires the original input workbook, `wos_merged_document_level.xlsx`, in the working directory. Required fields are `UT`, `AF`, `PY`, `AB_raw`, `TI_raw`, and `DE_raw`. The field `orcid.numbers` is required to reproduce the reported ORCID-based attribution diagnostics.
 
 The MD5 checksum of the original input workbook is:
 
@@ -70,7 +91,7 @@ Author identifiers are nominal. ORCID matches reflect the available bibliographi
 
 ## Software requirements
 
-The analyses were conducted in R 4.6.1. The software versions recorded for the original analytical execution are reported below.
+The analyses were conducted in R 4.6.1. The archived computational environment records the following package versions:
 
 | Package | Version |
 |---|---|
@@ -87,8 +108,9 @@ The analyses were conducted in R 4.6.1. The software versions recorded for the o
 | scales | 1.4.0 |
 | stopwords | 2.3 |
 | SnowballC | 0.7.1 |
+| writexl | 2.0.1 |
 
-The script also requires `writexl` for Excel export and `splines`, which is distributed with R. Complete session information for the archived execution, including the version of `writexl`, is stored in `reproducibility.rds`.
+The script also uses `splines`, which is distributed with R. Complete session information is stored in `reproducibility.rds`.
 
 Install the required packages, if necessary:
 
@@ -100,7 +122,7 @@ install.packages(c(
 ))
 ```
 
-For numerical replication, use the archived software versions wherever possible. The installation command above installs the versions available for the user's R environment; it does not pin package versions.
+For numerical replication, use the archived software versions wherever possible. The installation command installs the package versions available for the user's R environment; it does not pin package versions.
 
 ## Reproducing the analyses
 
@@ -126,13 +148,11 @@ Rscript --vanilla code_scientometrics.R
 
 The script implements the full empirical analyses, sensitivity analyses, and four simulation experiments. Analytical parameters and random-number seeds are specified within the source code. The simulation experiments are computationally intensive.
 
-Computational checkpoints support interrupted runs and are retained following successful completion. The repository includes the checkpoints generated during the archived analytical execution.
+Computational checkpoints support interrupted runs and are retained following successful completion.
 
-Checkpoint reuse requires a matching computational signature, including the input-file checksum, analytical configuration, script checksum or identifier, R version, locale, and recorded package versions.
+For a complete independent execution, start with no existing checkpoint directory (`.outoput_scientometrics_checkpoints/`). All empirical analyses and simulations will be recomputed from the original input workbook.
 
-For a complete independent execution without reusing archived computations, rename or remove the existing checkpoint directory (`.outoput_scientometrics_checkpoints/`) before running the script.
-
-The script writes the 29 numerical and graphical output files to `outoput_scientometrics/`, overwriting existing files with the same names. Use a separate working copy if the distributed outputs and computational checkpoints need to be preserved unchanged.
+The script writes the 29 numerical and graphical output files to `outoput_scientometrics/`, overwriting existing files with the same names. Use a separate working copy if the distributed outputs need to be preserved unchanged.
 
 A successful execution ends with the following messages:
 
@@ -145,26 +165,58 @@ Output: outoput_scientometrics
 
 Analytical configurations, random-number seeds, software versions, input-file checksums, permutation reference distributions for the aggregate temporal and Markov diagnostics, and replication-level simulation outputs are retained for computational reproducibility.
 
-The directory `.outoput_scientometrics_checkpoints/` includes the following materials:
+### Checkpoint archive
 
-- Computational signature and analytical configuration.
-- Input-file and script identification information.
-- Intermediate lexical scores and analytical results.
-- Conditional Poisson intensity test results.
-- Jensen–Shannon divergence diagnostic results.
-- Sensitivity analysis results.
-- Latent-state estimation and Markov transition diagnostics.
-- Permutation reference distributions for the aggregate temporal and Markov diagnostics.
-- Replication-level outputs from the four simulation experiments.
+Extract `outoput_scientometrics_checkpoints.zip` into the repository root:
+
+```r
+unzip("outoput_scientometrics_checkpoints.zip", exdir = ".")
+```
+
+The archive preserves the original checkpoint directory:
+
+```text
+.outoput_scientometrics_checkpoints/
+├── signature.rds
+├── reproducibility.rds
+├── scores.rds
+├── curve_*.rds
+├── markov_null_*.rds
+├── sim_lexical_*.rds
+├── sim_markov_*.rds
+└── sim_e2e_*.rds
+```
+
+The initial dot in the directory name is intentional and corresponds to the path defined in the replication script.
+
+The publicly distributed checkpoints comprise:
+
+| Checkpoint category | Files |
+|---|---:|
+| Lexical change simulations | 1,580 |
+| Known-state Markov simulations | 60 |
+| End-to-end latent-state simulations | 8 |
+| Aggregate temporal diagnostics | 7 |
+| Markov permutation reference distributions | 9 |
+| Lexical scores | 1 |
+| Computational signature | 1 |
+| Reproducibility archive | 1 |
+| **Total** | **1,667** |
+
+The computational signature records the analytical configuration, input-file checksum, script checksum or identifier, R version, locale, and recorded package versions.
+
+Checkpoint reuse requires a matching computational signature. Since the publicly distributed archive excludes 13 checkpoints containing bibliographic identifiers, a complete independent execution from the original dataset is recommended for numerical replication.
+
+### Reproducibility archive
+
+The file `reproducibility.rds` contains:
+
+- Computational signature.
 - R session information.
+- Replication-level results of the aggregate temporal simulation.
+- The corresponding null reference distribution.
 
-The file `signature.rds` records the computational signature used to verify checkpoint compatibility.
-
-The additional archive `reproducibility.rds` contains the computational signature, R session information, replication-level results of the aggregate temporal simulation, and its null reference distribution.
-
-The individual Poisson intensity and Jensen–Shannon divergence diagnostics retain test results without archiving their complete permutation reference distributions.
-
-The computational signature and reproducibility archive can be inspected directly in R:
+The computational signature and reproducibility archive can be inspected directly in R without access to the original dataset:
 
 ```r
 signature <- readRDS(
@@ -179,18 +231,29 @@ signature
 reproducibility$session_info
 ```
 
-The computational checkpoints and reproducibility archive are distributed alongside the replication script and the numerical and graphical outputs to support independent examination of the analytical workflow.
+The individual Poisson intensity and Jensen–Shannon divergence diagnostics retain test results without archiving their complete permutation reference distributions.
+
+Checkpoints excluded from public distribution are retained by the corresponding author and are available upon reasonable request, subject to applicable licensing restrictions.
 
 ## Simulation experiments
 
-The replication materials include four complementary simulation experiments designed to evaluate the operating characteristics of the diagnostic framework under known data-generating mechanisms.
+The simulation study follows the ADEMP framework described by Morris et al. (2019) and comprises four complementary experiments.
 
-1. **Lexical change detection:** recovery of isolated and sustained lexical changes under varying publication densities, perturbation strengths, and directions relative to the field-level lexical profile.
-2. **Aggregate temporal organisation:** detection of departures from uniform event allocation under empirical publication-year configurations.
-3. **Markov persistence with known states:** estimation of transition probabilities and detection of persistence conditional on known state membership.
-4. **End-to-end latent-state recovery:** evaluation of persistence detection when thematic states must be estimated from lexical observations.
+| Experiment | Objective | Conditions | Replications |
+|---|---|---:|---:|
+| Lexical change detection | Recovery of isolated and sustained lexical changes across publication densities, perturbation strengths, and directions | 79 | 39,500 |
+| Aggregate temporal organisation | Detection of departures from uniform event allocation | 3 | 1,500 |
+| Markov persistence with known states | Transition estimation and persistence detection conditional on known state membership | 3 | 1,500 |
+| End-to-end latent-state recovery | Evaluation of persistence detection when thematic states must be estimated from lexical observations | 2 | 200 |
+| **Total** | | **87** | **42,700** |
 
-Simulation configurations, generating mechanisms, random-number seeds, performance measures, and replication counts are specified in the replication script. Replication-level results are retained in the computational checkpoints, while summary results are reported in the main and supplementary tables.
+All replication-level simulation outputs are retained in the publicly distributed checkpoint archive.
+
+Simulation configurations, data-generating mechanisms, estimands, analytical methods, performance measures, random-number seeds, and replication counts are specified in the replication script and described in Section 2.6 of the manuscript. Summary results are reported in Tables 5–6 and Supplementary Tables S11–S14.
+
+### Methodological reference
+
+Morris, T. P., White, I. R., & Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. *Statistics in Medicine, 38*(11), 2074–2102. https://doi.org/10.1002/sim.8086
 
 ## Citation
 
@@ -198,13 +261,13 @@ If you use the replication code, analytical outputs, or diagnostic framework in 
 
 Gianeselli, I., Caffò, A. O., & Bosco, A. (2026). *Do individual publication histories support phase-based career models? A diagnostic framework* [Manuscript submitted for publication].
 
-The publication details and DOI will be added when available.
+Publication details and DOI will be added when available.
 
 ## Contact
 
 For questions concerning the methodological framework, replication materials, data access, or the SPAMetrics R package, please contact:
 
-Irene Gianeselli  
+**Irene Gianeselli**  
 Free University of Bozen-Bolzano  
 Cognitive and Educational Sciences Lab (CESLab)  
 Faculty of Education  
