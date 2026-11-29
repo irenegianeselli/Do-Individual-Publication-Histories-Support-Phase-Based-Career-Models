@@ -1779,5 +1779,8 @@ for (nm in names(main_tables))
 for (nm in names(supplementary_tables))
   writexl::write_xlsx(supplementary_tables[[nm]], file.path(OUT, "supplementary", paste0(nm, ".xlsx")))
 stopifnot(setequal(list.files(OUT, recursive = TRUE, all.files = TRUE, no.. = TRUE), expected))
-unlink(CACHE, recursive = TRUE)
+
+# Retain checkpoints for computational reproducibility
+# unlink(CACHE, recursive = TRUE)
+message("Checkpoints retained: ", CACHE)
 message("Output: ", OUT)
