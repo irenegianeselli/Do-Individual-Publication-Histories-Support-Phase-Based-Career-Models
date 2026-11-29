@@ -1780,7 +1780,16 @@ for (nm in names(supplementary_tables))
   writexl::write_xlsx(supplementary_tables[[nm]], file.path(OUT, "supplementary", paste0(nm, ".xlsx")))
 stopifnot(setequal(list.files(OUT, recursive = TRUE, all.files = TRUE, no.. = TRUE), expected))
 
-# Retain checkpoints for computational reproducibility
-# unlink(CACHE, recursive = TRUE)
+# Computational reproducibility
+saveRDS(
+  list(
+    signature = signature,
+    session_info = sessionInfo(),
+    timing_simulation = stime,
+    timing_null = tg_null
+  ),
+  file.path(CACHE, "reproducibility.rds")
+)
+
 message("Checkpoints retained: ", CACHE)
 message("Output: ", OUT)
