@@ -1,7 +1,5 @@
 # Do Individual Publication Histories Support Phase-Based Career Models? A Diagnostic Framework
 
-Replication code, analytical outputs, and computational reproducibility materials accompanying the manuscript submitted to *Scientometrics*.
-
 ## Authors
 
 - Irene Gianeselli — Free University of Bozen-Bolzano, Italy ([ORCID](https://orcid.org/0000-0002-8689-3035))
