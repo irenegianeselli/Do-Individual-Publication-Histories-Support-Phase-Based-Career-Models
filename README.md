@@ -11,7 +11,9 @@
 ## Author contributions (CRediT)
 
 Irene Gianeselli: Conceptualization (lead), Methodology (lead), Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Writing – review & editing.
+
 Alessandro Oronzo Caffò: Methodology (supporting), Writing – review & editing.
+
 Andrea Bosco: Conceptualization (supporting), Methodology (supporting), Supervision, Writing – review & editing.
 
 Irene Gianeselli conceived and led the study, designed the methodological framework and simulation experiments, collected and curated the data, developed the analytical software, performed the statistical analyses, prepared the visualisations, and wrote and revised the manuscript. Alessandro Oronzo Caffò contributed to the methodological development and manuscript revision. Andrea Bosco contributed to the conceptual and methodological development, provided supervision, and participated in manuscript revision.
@@ -44,17 +46,117 @@ The study addresses five methodological issues through mathematical formalisatio
 
 ## SPAMetrics R package
 
-A dedicated R package, **SPAMetrics (version 0.1.0)**, was developed to facilitate reproducibility and further applications of the proposed diagnostic framework. The package implements the statistical procedures and graphical diagnostics described in the manuscript.
+A dedicated R package, **SPAMetrics (version 0.1.0)** — Signal Detection, Poisson and Markov Diagnostics for Scientific Publication Histories — was developed to facilitate reproducibility and further applications of the proposed diagnostic framework.
 
-The replication script provided in this repository does not require SPAMetrics. It implements the manuscript-specific empirical analyses, sensitivity analyses, simulation experiments, and numerical and graphical exports using the dependencies listed below.
+The package provides statistical procedures and graphical diagnostics for examining the observational, measurement-related, and statistical constraints associated with phase-, regime-, and trajectory-based interpretations of individual publication histories.
 
-Package access, installation instructions, and citation details will be provided separately.
+Its methodological components include:
+
+- Publication density and temporal coverage diagnostics.
+- Construction of lexical representations and author-specific thematic baselines.
+- Lexical likelihood-ratio scoring.
+- Percentile-based event classification and theoretical event-count bounds.
+- Within-author event agreement and baseline sensitivity diagnostics.
+- Jensen–Shannon divergence diagnostics for sustained lexical change.
+- Conditional Poisson intensity modelling.
+- Aggregate temporal organisation diagnostics.
+- Latent thematic state estimation.
+- Markov transition analysis and permutation-based reference models.
+- Sensitivity analyses and graphical diagnostics.
+
+### Package availability
+
+The source distribution of SPAMetrics is included in this repository:
+
+**[SPAMetrics_0.1.0.tar.gz](./SPAMetrics_0.1.0.tar.gz)**
+
+The archive contains the R source code, function documentation, installation metadata, automated tests, worked examples, an introductory vignette, a synthetic publication dataset, and package citation information.
+
+### Package installation
+
+SPAMetrics requires R version 4.4.0 or later.
+
+Before installing the package, install its external dependencies, if necessary:
+
+```r
+install.packages(c(
+  "Matrix", "quanteda", "irlba", "mclust",
+  "dplyr", "stringr", "tibble", "ggplot2",
+  "scales", "withr"
+))
+```
+
+Download the source archive from this repository and install it from R:
+
+```r
+install.packages(
+  "SPAMetrics_0.1.0.tar.gz",
+  repos = NULL,
+  type = "source"
+)
+
+library(SPAMetrics)
+```
+
+The source archive must be located in the current working directory. Alternatively, specify the full path to the downloaded archive.
+
+The package itself does not require compilation. Installation of its dependencies from source may require additional system tools.
+
+### Package documentation and examples
+
+After installation, the package documentation can be accessed using:
+
+```r
+help(package = "SPAMetrics")
+```
+
+The introductory vignette provides an illustrated application of the diagnostic framework:
+
+```r
+vignette("getting-started", package = "SPAMetrics")
+```
+
+The package includes a synthetic publication dataset and example workflows that allow users to examine the diagnostic procedures without access to the licensed bibliographic data used in the manuscript.
+
+The synthetic dataset and example scripts can be located using:
+
+```r
+system.file(
+  "extdata",
+  "synthetic_publications.csv",
+  package = "SPAMetrics"
+)
+
+system.file(
+  "examples",
+  package = "SPAMetrics"
+)
+```
+
+### Package citation and licence
+
+Package citation information is available through:
+
+```r
+citation("SPAMetrics")
+```
+
+SPAMetrics version 0.1.0 is distributed under the GNU General Public License, version 3 (GPL-3).
+
+### Relationship to the replication code
+
+The replication script provided in this repository does not require SPAMetrics. It implements the manuscript-specific empirical analyses, sensitivity analyses, simulation experiments, and numerical and graphical exports using the dependencies listed in the Software requirements section.
+
+SPAMetrics provides a dedicated implementation of the diagnostic framework for independent methodological applications beyond the empirical case study presented in the manuscript.
+
+The package source distribution and the manuscript-specific replication materials are distributed together to support methodological transparency, computational reproducibility, and further applications of the proposed framework.
 
 ## Repository structure
 
 ```text
 .
 ├── README.md
+├── SPAMetrics_0.1.0.tar.gz
 ├── code_scientometrics.R
 ├── outoput_scientometrics_checkpoints.zip
 └── outoput_scientometrics/
@@ -62,6 +164,8 @@ Package access, installation instructions, and citation details will be provided
     ├── supplementary/   # Tables S1–S15 (XLSX)
     └── figures/         # Figures 1–4 (PDF and PNG)
 ```
+
+The file `SPAMetrics_0.1.0.tar.gz` contains the installable source distribution of the SPAMetrics R package.
 
 The directory `outoput_scientometrics/` contains 29 analytical output files: six main tables, 15 supplementary tables, four PDF figures, and four PNG figures (600 dpi). File names follow the numbering of the manuscript. Tables with multiple panels are stored in separate worksheets within the corresponding workbook.
 
@@ -73,7 +177,7 @@ Thirteen additional checkpoints containing nominal author identifiers or Web of 
 
 The data analysed in this study were obtained from the Web of Science Core Collection and are subject to licensing restrictions. The original dataset is not included in this repository.
 
-The replication script, derived analytical outputs, and shareable computational checkpoints are provided in the repository. The dataset, computational checkpoints excluded from public distribution, and additional reproducibility materials are available from the corresponding author upon reasonable request, subject to applicable licensing restrictions.
+The replication script, SPAMetrics source distribution, derived analytical outputs, and shareable computational checkpoints are provided in this repository. The dataset, computational checkpoints excluded from public distribution, and additional reproducibility materials are available from the corresponding author upon reasonable request, subject to applicable licensing restrictions.
 
 The bibliographic search was conducted on 17 January 2026. The full retrieval query, eligibility criteria, and preprocessing procedures are reported in Section 2.1 of the manuscript.
 
@@ -86,6 +190,8 @@ The MD5 checksum of the original input workbook is:
 ```
 
 Author identifiers are nominal. ORCID matches reflect the available bibliographic metadata and do not establish definitive author disambiguation.
+
+The synthetic publication dataset distributed with SPAMetrics is independent of the licensed Web of Science corpus and supports demonstration of the package functionality without access to the original bibliographic records.
 
 ## Software requirements
 
@@ -121,6 +227,8 @@ install.packages(c(
 ```
 
 For numerical replication, use the archived software versions wherever possible. The installation command installs the package versions available for the user's R environment; it does not pin package versions.
+
+The requirements listed in this section refer to the manuscript-specific replication script. Installation requirements for SPAMetrics are reported separately in the SPAMetrics R package section.
 
 ## Reproducing the analyses
 
@@ -158,6 +266,8 @@ A successful execution ends with the following messages:
 Checkpoints retained: .outoput_scientometrics_checkpoints
 Output: outoput_scientometrics
 ```
+
+Installation of SPAMetrics is not required for execution of the replication script.
 
 ## Computational reproducibility
 
@@ -253,20 +363,46 @@ Simulation configurations, data-generating mechanisms, estimands, analytical met
 
 Morris, T. P., White, I. R., & Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. *Statistics in Medicine, 38*(11), 2074–2102. https://doi.org/10.1002/sim.8086
 
+## Repository versioning and archival
+
+The repository contains the replication materials associated with the revised manuscript, including the analytical script, numerical and graphical outputs, shareable computational checkpoints, and SPAMetrics version 0.1.0.
+
+Versioned repository releases provide identifiable records of the computational materials associated with the manuscript. Repository release versions are independent of the version numbering of the SPAMetrics R package.
+
+For reproducibility and citation purposes, users should identify the specific repository release and its associated persistent identifier, where available.
+
 ## Citation
+
+### Manuscript
 
 If you use the replication code, analytical outputs, or diagnostic framework in your research, please cite:
 
 Gianeselli, I., Caffò, A. O., & Bosco, A. (2026). *Do individual publication histories support phase-based career models? A diagnostic framework* [Manuscript submitted for publication].
 
-Publication details and DOI will be added when available.
+Publication details and the article DOI will be added when available.
+
+### Replication materials
+
+Gianeselli, I., Caffò, A. O., & Bosco, A. (2026). *Do individual publication histories support phase-based career models? A diagnostic framework: Replication materials* [Computer software and supplementary research materials]. GitHub. https://github.com/irenegianeselli/Do-Individual-Publication-Histories-Support-Phase-Based-Career-Models
+
+When citing an archived release, please include its version-specific DOI.
+
+### SPAMetrics R package
+
+Gianeselli, I., Caffò, A. O., & Bosco, A. (2026). *SPAMetrics: Signal detection, Poisson and Markov diagnostics for scientific publication histories* (Version 0.1.0) [R package]. https://github.com/irenegianeselli/Do-Individual-Publication-Histories-Support-Phase-Based-Career-Models
+
+Package-specific citation information can also be retrieved in R:
+
+```r
+citation("SPAMetrics")
+```
 
 ## Contact
 
 For questions concerning the methodological framework, replication materials, data access, or the SPAMetrics R package, please contact:
 
 **Irene Gianeselli**  
-Free University of Bozen-Bolzano  
-Cognitive and Educational Sciences Lab (CESLab)  
-Faculty of Education  
-Email: irene.gianeselli@unibz.it
+Free University of Bozen-Bolzano, Italy  
+Email: irene.gianeselli@unibz.it  
+ORCID: https://orcid.org/0000-0002-8689-3035
+
